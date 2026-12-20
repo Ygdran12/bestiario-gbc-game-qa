@@ -1,5 +1,6 @@
 # Bestiário GBC — Automação de Game QA e Testes de API 
 Este repositório contém uma suíte automatizada de testes de API em Python focada em Game QA (Quality Assurance para Jogos de RPG). O objetivo é validar o contrato HTTP e as regras de negócio de balanceamento dos atributos de monstros antes que os dados entrem em produção.
+![Bestiário GBC — Starter Team](bestiario\_gbc\_showcase.gif)
 
 --- 
 
