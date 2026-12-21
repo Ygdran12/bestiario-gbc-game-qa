@@ -1,0 +1,65 @@
+{
+  "info": {
+    "_postman_id": "2e4be55e-859e-4bd9-a6c4-c752318f34f3",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60886876",
+    "_collection_link": "https://go.postman.co/collection/60886876-2e4be55e-859e-4bd9-a6c4-c752318f34f3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "jsonvalidation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 200 ok\", function (){",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Resposta rápida (menos de 1000ms)\", function (){",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});",
+              "",
+              "// 3. Validar se a resposta é um JSON válido e contém dados",
+              "pm.test(\"Resposta possui dados (não está vazia)\",function (){",
+              " var jsonData = pm.response.json();",
+              " pm.expect(jsonData).not.to.be.empty; ",
+              "});",
+              "",
+              "//4. Validar se a estrutura tem um campo específico (ex: nome,hp ou id)",
+              "pm.test(\"Validar se a resposta contém a propriedade esperada\", function () {",
+              "var jsonData = pm.response.json();",
+              "",
+              "// Se a sua resposta for uma lista (Array):",
+              "if (Array.isArray(jsonData)) {",
+              "pm.expect(jsonData[0]).to.have.property(\"nome\");",
+              "} else {",
+              "// Se for um objeto único:",
+              "pm.expect(jsonData).to.have.property(\"nome\"); ",
+              "}",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/d3776e1aef2ac91a600a",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "d3776e1aef2ac91a600a"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
